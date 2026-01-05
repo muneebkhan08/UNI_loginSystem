@@ -1,0 +1,16 @@
+{
+  "name": "university-dashboard",
+  "version": "1.0.0",
+  "description": "University dashboard login system with user and admin panels",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongodb": "^6.3.0",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3"
+  }
+}

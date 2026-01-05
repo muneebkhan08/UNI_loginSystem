@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - University Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>University Portal</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('profile')">
+
+                    My Profile
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('edit-profile')">
+                    
+                    Edit Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">My Profile</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="userName">User</span>
+                        <span id="userRole" class="role-badge">Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Profile Section -->
+            <section id="profileSection" class="section active">
+                <div class="card profile-card">
+                    <div class="profile-header">
+                        <div class="avatar">
+                            <span id="avatarInitial">U</span>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Loading...</h2>
+                            <p id="profileRole" class="text-muted">Role</p>
+                            <span id="approvalStatus" class="status-badge">Pending</span>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <label>Email</label>
+                            <p id="profileEmail">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Department</label>
+                            <p id="profileDepartment">-</p>
+                        </div>
+                        <div class="detail-item" id="studentIdDisplay">
+                            <label>Student ID</label>
+                            <p id="profileStudentId">-</p>
+                        </div>
+                        <div class="detail-item" id="employeeIdDisplay">
+                            <label>Employee ID</label>
+                            <p id="profileEmployeeId">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Phone</label>
+                            <p id="profilePhone">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Address</label>
+                            <p id="profileAddress">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Member Since</label>
+                            <p id="profileCreatedAt">-</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Edit Profile Section -->
+            <section id="editProfileSection" class="section">
+                <div class="card">
+                    <h3 class="card-title">Edit Your Profile</h3>
+                    <form id="editProfileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editName">Full Name</label>
+                                <input type="text" id="editName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editDepartment">Department</label>
+                                <input type="text" id="editDepartment" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" id="editStudentIdGroup">
+                                <label for="editStudentId">Student ID</label>
+                                <input type="text" id="editStudentId">
+                            </div>
+                            <div class="form-group" id="editEmployeeIdGroup">
+                                <label for="editEmployeeId">Employee ID</label>
+                                <input type="text" id="editEmployeeId">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhone">Phone Number</label>
+                                <input type="tel" id="editPhone" placeholder="Enter phone number">
+                            </div>
+                            <div class="form-group">
+                                <label for="editAddress">Address</label>
+                                <input type="text" id="editAddress" placeholder="Enter address">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" class="btn btn-secondary" onclick="showSection('profile')">Cancel</button>
+                        </div>
+                    </form>
+                    <div id="editMessage" class="message"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>
